@@ -40,10 +40,11 @@
     window.addEventListener('scroll', mark, { passive: true });   // back at the top = Home
   }
 
-  // ── Your-visit counter (honest: counts this browser's visits only) ──
+  // ── Visitor counter (just for the old-web feel: a made-up starting number plus this browser's visits) ──
   try {
     var n = (+localStorage.getItem('rr-visits') || 0) + 1; localStorage.setItem('rr-visits', n);
-    var s = String(n); while (s.length < 5) s = '0' + s;
+    n += 48213;
+    var s = String(n); while (s.length < 6) s = '0' + s;
     var well = $('.counter-well');
     s.split('').forEach(function (d) { var sp = document.createElement('span'); sp.textContent = d; sp.setAttribute('aria-hidden', 'true'); well.appendChild(sp); });
     well.setAttribute('aria-label', String(n));
